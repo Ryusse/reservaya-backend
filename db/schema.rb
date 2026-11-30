@@ -10,9 +10,29 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_03_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "pgcrypto"
+
+  create_table "notifications", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "reservation_id", null: false
+    t.string "kind", null: false
+    t.string "title", null: false
+    t.text "body", null: false
+    t.string "code", null: false
+    t.datetime "read_at"
+    t.datetime "scheduled_for"
+    t.boolean "sent", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["kind", "sent", "scheduled_for"], name: "index_notifications_on_kind_and_sent_and_scheduled_for"
+    t.index ["reservation_id", "kind"], name: "index_notifications_on_reservation_id_and_kind", unique: true
+    t.index ["reservation_id"], name: "index_notifications_on_reservation_id"
+    t.index ["user_id", "read_at"], name: "index_notifications_on_user_id_and_read_at"
+    t.index ["user_id"], name: "index_notifications_on_user_id"
+  end
 
   create_table "reservations", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -53,6 +73,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_03_120000) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  add_foreign_key "notifications", "reservations"
+  add_foreign_key "notifications", "users"
   add_foreign_key "reservations", "spaces"
   add_foreign_key "reservations", "users"
 end

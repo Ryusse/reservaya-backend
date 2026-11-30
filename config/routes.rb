@@ -14,6 +14,12 @@ Rails.application.routes.draw do
     end
   end
   resource :dashboard, only: [:show], controller: :dashboard
+  get "reportes", to: "reports#index"
+  resources :notifications, only: [:index] do
+    member do
+      patch :read, to: "notifications#mark_read"
+    end
+  end
 
   namespace :dashboard do
     resource :occupancy, only: [:show]
