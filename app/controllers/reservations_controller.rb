@@ -20,7 +20,7 @@ class ReservationsController < ApplicationController
     @reservation = current_user.reservations.new
 
     if ReservationBooking.new(@reservation, reservation_params).call
-      notify_reservation_created
+      notify_reservation_confirmed
       render :create, status: :created
     else
       render json: { errors: @reservation.errors.full_messages }, status: :unprocessable_entity
@@ -45,12 +45,13 @@ class ReservationsController < ApplicationController
 
   private
 
-  # El correo es secundario: si falla el encolado (p. ej. cola o SMTP sin configurar),
-  # la reserva ya está guardada y no debe responder 500.
-  def notify_reservation_created
+  # Notificación secundaria: si falla el encolado, la reserva ya está guardada
+  # y no debe responder 500.
+  def notify_reservation_confirmed
+    ReservationNotifier.confirm(@reservation)
     NotificationMailer.reservation_created(current_user, @reservation).deliver_later
   rescue StandardError => e
-    Rails.logger.error("[reservations] No se pudo encolar el correo de la reserva #{@reservation.id}: #{e.class}: #{e.message}")
+    Rails.logger.error("[reservations] No se pudo notificar la reserva #{@reservation.id}: #{e.class}: #{e.message}")
   end
 
   def set_reservation
