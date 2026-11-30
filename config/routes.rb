@@ -14,6 +14,7 @@ Rails.application.routes.draw do
     end
   end
   resource :dashboard, only: [:show], controller: :dashboard
+  get "reportes", to: "reports#index"
 
   namespace :dashboard do
     resource :occupancy, only: [:show]
