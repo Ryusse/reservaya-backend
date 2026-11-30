@@ -4,14 +4,16 @@
     <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
   </head>
   <body>
-    <h1>Tu reserva fue creada correctamente, <%= @user.name %>!</h1>
+    <h1>Reserva confirmada, <%= @user.name %>!</h1>
     <p>
-      Has creado una nueva reserva en Reservaya.
-      Los detalles de tu reserva son los siguientes:<br>
-      Fecha: <%= @reservation.date %><br>
-      Hora: <%= @reservation.start_time %><br>
-      Número de personas: <%= @reservation.seats_reserved %><br>
+      Tu reserva <strong><%= @code %></strong> fue confirmada.
     </p>
-    <p>Gracias por usar Reservaya y que disfrutes tu experiencia!</p>
+    <p>
+      Espacio: <%= @space_name %><br>
+      Fecha: <%= @reservation.date %><br>
+      Hora: <%= @reservation.start_time.strftime("%H:%M") %>–<%= @reservation.end_time.strftime("%H:%M") %><br>
+      Cupos: <%= @reservation.seats_reserved %>
+    </p>
+    <p>Gracias por usar ReservaYa.</p>
   </body>
 </html>

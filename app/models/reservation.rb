@@ -26,6 +26,7 @@
 class Reservation < ApplicationRecord
   belongs_to :space
   belongs_to :user
+  has_many :notifications, dependent: :destroy
 
   enum :status, { confirmed: 0, cancelled: 1 }
 
@@ -66,6 +67,10 @@ class Reservation < ApplicationRecord
     update(status: :cancelled)
   end
 
+  def starts_at
+    date.in_time_zone + start_time.seconds_since_midnight
+  end
+
   def started?
     return false if date.blank? || start_time.blank?
 
@@ -81,10 +86,6 @@ class Reservation < ApplicationRecord
   end
 
   private
-
-  def starts_at
-    date.in_time_zone + start_time.seconds_since_midnight
-  end
 
   def schedule_changed?
     new_record? || will_save_change_to_date? || will_save_change_to_start_time?

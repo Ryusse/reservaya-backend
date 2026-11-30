@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h1>Recordatorio de reserva, <%= @user.name %></h1>
+    <p>
+      Tu reserva <strong><%= @code %></strong> está próxima.
+    </p>
+    <p>
+      Espacio: <%= @space_name %><br>
+      Fecha: <%= @reservation.date %><br>
+      Hora: <%= @reservation.start_time.strftime("%H:%M") %>–<%= @reservation.end_time.strftime("%H:%M") %>
+    </p>
+    <p>No olvides asistir a tu reserva en ReservaYa.</p>
+  </body>
+</html>
